@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=1440">
+<title>Curio · AI assistant (proposed mocks)</title>
+<style>
+:root{--ac:#3F3F46;--bg:#FAFAFA;--line:#E4E4E7;--mut:#71717A;--txt:#18181B;--soft:#F4F4F5}
+*{box-sizing:border-box}body{margin:0;font:14px/1.5 Inter,-apple-system,system-ui,sans-serif;background:var(--bg);color:var(--txt);height:100vh;display:flex;flex-direction:column}
+.banner{background:var(--soft);border-bottom:1px solid var(--line);padding:8px 20px;font-size:12px;color:var(--mut)}
+.app{flex:1;display:flex;min-height:0}
+/* sidebar */
+aside{width:248px;background:#fff;border-right:1px solid var(--line);padding:14px 10px;display:flex;flex-direction:column;gap:2px;overflow:auto}
+.logo{font-weight:700;font-size:16px;padding:4px 10px 14px}
+.nav{padding:7px 10px;border-radius:7px;cursor:pointer;display:flex;gap:10px;align-items:center;color:#3F3F46}
+.nav:hover{background:var(--soft)}.nav.on{background:var(--soft);font-weight:600;color:var(--txt)}
+.nav .ic{width:18px;text-align:center}
+.sec{font-size:11px;text-transform:uppercase;letter-spacing:.05em;color:var(--mut);padding:14px 10px 4px}
+.t1{padding-left:10px}.t2{padding-left:28px}.t3{padding-left:46px;font-size:13px}
+.new{margin-left:auto;font-size:10px;border:1px solid var(--line);border-radius:99px;padding:0 6px;color:var(--mut)}
+main{flex:1;min-width:0;display:flex;position:relative}
+.view{display:none;flex:1;min-width:0}.view.on{display:flex}
+/* chat view */
+.hist{width:230px;border-right:1px solid var(--line);background:#fff;padding:14px 10px;overflow:auto}
+.hist .btn{width:100%;margin-bottom:12px}
+.hist .h{padding:7px 10px;border-radius:7px;cursor:pointer;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hist .h:hover,.hist .h.on{background:var(--soft)}
+.chat{flex:1;display:flex;flex-direction:column;min-width:0}
+.ctx{padding:10px 24px;border-bottom:1px solid var(--line);background:#fff;display:flex;gap:8px;align-items:center;font-size:13px}
+.pill{border:1px solid var(--line);border-radius:99px;padding:2px 10px;background:#fff;font-size:12px}
+.msgs{flex:1;overflow:auto;padding:28px 0}
+.inner{max-width:760px;margin:0 auto;padding:0 24px}
+.q{background:var(--ac);color:#fff;padding:10px 14px;border-radius:12px;margin:0 0 18px auto;max-width:75%;width:fit-content}
+.a{margin-bottom:22px}.a .who{font-size:12px;color:var(--mut);margin-bottom:4px}
+.prop{border:1px dashed #A1A1AA;border-radius:10px;padding:14px;background:#fff;margin:10px 0}
+.prop .tree div{padding:2px 0}.prop .m{font-weight:600;margin-top:6px}.prop .pg{padding-left:18px}
+.btn{border:1px solid var(--line);background:#fff;border-radius:8px;padding:6px 12px;font:inherit;font-size:13px;cursor:pointer;margin:6px 6px 0 0}
+.btn.p{background:var(--ac);color:#fff;border-color:var(--ac)}
+.composer{border-top:1px solid var(--line);background:#fff;padding:14px 0}
+.box{border:1px solid var(--line);border-radius:12px;padding:10px 12px;display:flex;gap:8px;align-items:center}
+.box input{flex:1;border:0;outline:0;font:inherit}
+.sugs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+.sugs span{border:1px solid var(--line);border-radius:99px;padding:4px 12px;font-size:12px;cursor:pointer;background:#fff}
+.mut{color:var(--mut);font-size:12px}
+/* workspace view */
+.page{flex:1;overflow:auto;padding:36px 0 36px 0}
+.doc{max-width:720px;margin:0 auto;background:#fff;border:1px solid var(--line);border-radius:12px;padding:36px 48px;position:relative}
+.doc h1{font-size:28px;margin:4px 0 16px}
+.blk{position:relative;padding:6px 8px;border-radius:6px;margin:2px 0}
+.blk:hover{background:var(--soft)}
+.blk .sp{position:absolute;left:-34px;top:6px;width:24px;height:24px;border-radius:6px;border:1px solid var(--line);background:#fff;font-size:12px;display:none;align-items:center;justify-content:center;cursor:pointer}
+.blk:hover .sp{display:flex}
+.blk.hl{background:#F4F4F5;outline:1px dashed #A1A1AA}
+.fab{position:absolute;right:24px;bottom:24px;width:40px;height:40px;border-radius:12px;background:var(--ac);color:#fff;display:flex;align-items:center;justify-content:center;font-size:18px;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.15);z-index:5}
+.fab .tip{position:absolute;right:48px;white-space:nowrap;background:var(--txt);color:#fff;font-size:12px;padding:3px 8px;border-radius:6px;display:none}
+.fab:hover .tip{display:block}
+.panel{position:absolute;right:24px;top:24px;bottom:76px;width:380px;background:#fff;border:1px solid var(--line);border-radius:14px;box-shadow:0 12px 40px rgba(0,0,0,.12);display:none;flex-direction:column;z-index:6}
+.panel.on{display:flex}
+.panel .top{padding:12px 14px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center}
+.panel .body{flex:1;overflow:auto;padding:14px;font-size:13px}
+.act{border:1px solid var(--line);border-radius:8px;padding:9px 12px;margin:6px 0;cursor:pointer;background:#fff}
+.act:hover{background:var(--soft)}
+.rev{border-left:3px solid var(--ac);padding:6px 10px;margin:8px 0;background:var(--soft);border-radius:0 6px 6px 0}
+.panel .in{border-top:1px solid var(--line);padding:10px;display:flex;gap:6px}
+.panel .in input{flex:1;border:1px solid var(--line);border-radius:8px;padding:7px 10px;font:inherit}
+.scope{display:flex;gap:4px;margin-bottom:10px}.scope span{border:1px solid var(--line);border-radius:99px;padding:2px 10px;font-size:12px;cursor:pointer}
+.scope span.on{background:var(--ac);color:#fff;border-color:var(--ac)}
+</style></head><body>
+<div class="banner">Proposed AI assistant (Product Guide §10.3), as a mock for review. The <b>AI chat</b> item in the sidebar opens a full chat. On any page the <b>✦ button in the bottom-right corner</b> opens an assistant that knows that page. AI never publishes, and every change is a suggestion you accept.</div>
+<div class="app">
+<aside>
+  <div class="logo">Curio</div>
+  <div class="nav"><span class="ic">⌂</span>Home</div>
+  <div class="nav on" id="nChat" onclick="show('chat')"><span class="ic">✦</span>AI chat<span class="new">New</span></div>
+  <div class="nav"><span class="ic">↧</span>Import</div>
+  <div class="nav"><span class="ic">◔</span>Analytics</div>
+  <div class="nav"><span class="ic">✉</span>Engagement</div>
+  <div class="nav"><span class="ic">☆</span>Saved</div>
+  <div class="sec">My collections</div>
+  <div class="nav t1">▾ Java Mastery</div>
+  <div class="nav t2">▾ Java Fundamentals</div>
+  <div class="nav t3">Variables and types</div>
+  <div class="nav t3" id="nPage" onclick="show('ws')">Operators</div>
+  <div class="nav t3">Strings</div>
+  <div class="nav t2">▸ Control flow</div>
+  <div class="nav t1">▸ Kyoto in 5 days</div>
+  <div style="flex:1"></div>
+  <div class="nav"><span class="ic">⚙</span>Settings</div>
+</aside>
+<main>
+
+<!-- AI CHAT VIEW -->
+<div class="view on" id="chat">
+  <div class="hist">
+    <button class="btn p">+ New chat</button>
+    <div class="mut" style="padding:4px 10px">Today</div>
+    <div class="h on">Plan a Spring Boot collection</div>
+    <div class="h">Review Java Fundamentals</div>
+    <div class="mut" style="padding:10px 10px 4px">Earlier</div>
+    <div class="h">Kyoto itinerary: day 3 ideas</div>
+    <div class="h">Better titles for Strings page</div>
+  </div>
+  <div class="chat">
+    <div class="ctx">Working on: <span class="pill">✦ New collection</span><span class="mut">Change it to: Java Mastery · a module · a page</span><span style="margin-left:auto" class="mut">12 of 50 AI uses left</span></div>
+    <div class="msgs"><div class="inner">
+      <div class="q">I want to make a Spring Boot collection for people who finished my Java Mastery course. 4–5 modules.</div>
+      <div class="a"><div class="who">✦ Curio AI</div>
+        Here's an outline that follows on from <b>Java Mastery</b>. It starts at the level Java Mastery ends, at Objects and Inheritance.
+        <div class="prop"><span class="pill">Suggestion · Technology · tags: Java, Spring, Backend</span>
+          <div class="tree">
+            <div class="m">1. Spring basics</div><div class="pg">What Spring Boot is · Your first app · Project structure</div>
+            <div class="m">2. Building a REST API</div><div class="pg">Controllers · Request and response · Validation</div>
+            <div class="m">3. Data with JPA</div><div class="pg">Entities · Repositories · Queries</div>
+            <div class="m">4. Security</div><div class="pg">Spring Security basics · JWT login</div>
+            <div class="m">5. Ship it</div><div class="pg">Testing · Packaging · Deploying</div>
+          </div>
+          <button class="btn p">Create as drafts (5 modules, 15 pages)</button><button class="btn">Edit outline</button><button class="btn">Regenerate</button>
+        </div>
+        <span class="mut">Everything is created as Draft in a new collection. Nothing is published.</span>
+      </div>
+      <div class="q">Also write a first draft of “What Spring Boot is”.</div>
+      <div class="a"><div class="who">✦ Curio AI</div>
+        Draft ready, 3 blocks (text, code, tip). <button class="btn">Preview</button><button class="btn p">Add to page as draft</button></div>
+    </div></div>
+    <div class="composer"><div class="inner">
+      <div class="sugs"><span>Plan a new collection</span><span>Review a collection</span><span>Suggest next pages to write</span><span>Make quiz questions for a module</span><span>Which pages confuse readers?</span></div>
+      <div class="box"><span class="mut">@</span><input placeholder="Ask Curio AI… type @ to point at a collection, module or page"><button class="btn p" style="margin:0">↑</button></div>
+    </div></div>
+  </div>
+</div>
+
+<!-- WORKSPACE / PAGE VIEW WITH LEFT AI ICON -->
+<div class="view" id="ws">
+  <div class="fab" onclick="document.getElementById('panel').classList.toggle('on')">✦<span class="tip">AI for this page</span></div>
+  <div class="panel" id="panel">
+    <div class="top"><b>✦ AI · Operators</b><span class="mut" style="cursor:pointer" onclick="document.getElementById('panel').classList.remove('on')">✕</span></div>
+    <div class="body">
+      <div class="scope"><span class="on">This page</span><span>Module</span><span>Collection</span></div>
+      <div class="mut" style="margin-bottom:4px">Quick actions</div>
+      <div class="act" onclick="review()">🔍 Review this page</div>
+      <div class="act">✎ Improve writing / fix grammar</div>
+      <div class="act">＋ Add an example or exercise</div>
+      <div class="act">⇢ Suggest the next page in this module</div>
+      <div class="act">？ Draft quiz questions</div>
+      <div class="act">🏷 Suggest title, summary and tags</div>
+      <div id="out"></div>
+    </div>
+    <div class="in"><input placeholder="Ask about this page…"><button class="btn p" style="margin:0">↑</button></div>
+  </div>
+  <div class="page"><div class="doc">
+    <span class="mut">Java Mastery › Java Fundamentals · Draft</span>
+    <h1>Operators</h1>
+    <div class="blk" id="b1"><span class="sp" title="AI on this block">✦</span>Operators are special symbols that perform operations on variables and values.</div>
+    <div class="blk" id="b2"><span class="sp" title="AI on this block">✦</span>Arithmetic operators: + − * / %</div>
+    <div class="blk" id="b3"><span class="sp" title="AI on this block">✦</span>The ternary operator is a shorthand for if-else that returns one of two values depending on a boolean condition evaluated at runtime.</div>
+    <div class="blk" id="b4"><span class="sp" title="AI on this block">✦</span>Comparison operators: == != &gt; &lt; &gt;= &lt;=</div>
+    <p class="mut" style="margin-top:24px">Hover a block to see its own ✦ (Improve · Shorten · Explain simpler · Add example).</p>
+  </div></div>
+</div>
+
+</main></div>
+<script>
+function show(v){document.querySelectorAll('.view').forEach(e=>e.classList.remove('on'));document.getElementById(v).classList.add('on');
+ document.getElementById('nChat').classList.toggle('on',v==='chat');document.getElementById('nPage').classList.toggle('on',v==='ws');}
+function review(){
+ document.getElementById('out').innerHTML=`<div style="margin-top:14px"><b>Review · 3 suggestions</b>
+ <div class="rev" onmouseover="hl('b3')" onmouseout="hl()"><b>Hard to read</b>. The ternary sentence is long. Suggest: “A short if-else: <code>cond ? a : b</code>.”<br><button class="btn p">Apply</button><button class="btn">Dismiss</button></div>
+ <div class="rev" onmouseover="hl('b2')" onmouseout="hl()"><b>Missing example</b>. Add a code block showing <code>%</code> (e.g. 5 % 2 = 1).<br><button class="btn p">Insert</button><button class="btn">Dismiss</button></div>
+ <div class="rev" onmouseover="hl('b4')" onmouseout="hl()"><b>Common mistake not covered</b>. Readers asked about == vs equals() (2 “Needs clarity” reactions).<br><button class="btn p">Add a tip block</button><button class="btn">Dismiss</button></div></div>`;}
+function hl(id){document.querySelectorAll('.blk').forEach(b=>b.classList.toggle('hl',b.id===id));}
+</script>
+</body></html>

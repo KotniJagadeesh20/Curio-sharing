@@ -2,7 +2,7 @@
 
 > Reference document for what Curio is, how it works, and how people move through it.
 > Status: **design / planning phase**. No production code yet. The stack is not confirmed.
-> Last updated: 2026-12-10
+> Last updated: 2026-12-11
 >
 > Prototypes this describes:
 > - `Curio – Prototype.html`: the one place to review everything. **Visitor site** screens live here; its **Studio** screens load the live `Curio Studio/` files
@@ -281,6 +281,9 @@ toggles, section order) → watch the live preview → Apply template → View p
 | 2026-12-10 | **Industry and bundle are separate.** Industry is Curio's fixed list, used by Explore; bundles are the creator's own sections on their profile and Home, defaulting to their industries. Set in New collection, changed via ⋯ → Move to bundle, managed in Home → Manage bundles. |
 | 2026-12-10 | `Curio Studio/` is the single source for Studio screens; `Curio – Prototype.html` keeps the visitor site and loads Studio screens from it. |
 | 2026-12-10 | **No general to-do list or planner app.** Planning features only where they serve publishing or readers (see §10). |
+| 2026-12-11 | **AI features proposed** (§10.3): creator writing and structuring help, reader Q&A grounded in the collection, auto quizzes. Creator approves everything AI writes. Rules still to confirm. |
+| 2026-12-11 | Visitor site: **Save shows a toast with "Add to list"** instead of leaving the page; **avatar menu** (My profile · Saved · Studio · Settings · Log out); profile template groups by **bundles**; library gets a **My lists** tab. |
+| 2026-12-11 | AI entry points: **AI chat** item in the Studio sidebar (full chat screen) and a **✦ button in the bottom-right corner of every page** (page-aware panel for building, editing and reviewing). |
 
 ## 8. Open questions
 
@@ -295,11 +298,11 @@ toggles, section order) → watch the live preview → Apply template → View p
 9. Does publishing a module also publish its draft pages, or only make the module visible? (The prototype does the second.)
 
 ## 9. Not built in the prototype yet
-- Industry and topic-tag fields on the New collection form; the "Saved · Add to list" toast on the visitor side.
-- Avatar menu.
+- Industry and topic-tag fields on the New collection form.
+- Avatar menu in the **Studio** (the visitor site has it since 2026-12-11).
 - Workspace layouts A, C, D are frozen as of 2026-12-09 and carry an "Old comparison layout" banner; they don't get new features.
 - Changes made in the prototype (lists, deleted drafts, toggles, page edits) reset on reload; there is no real data.
-- Visitor profile screens (in `Curio – Prototype.html`) still group by industry; custom bundles show on Studio Home and in Workspace only.
+- Visitor profile screen 14 now groups by **creator bundles** (each section shows its industry). Screens 2 and 12 have a Bundles tab but no bundle sections yet.
 - Profile design doesn't have the Manage bundles panel yet (it's on Home).
 
 ## 10. Future features (for later implementation)
@@ -321,3 +324,47 @@ Suggested order: finish the core (§8, §9) → creator planning → reader feat
 | **Reader checklists and progress** | Readers tick off pages and steps; "Java Mastery · 12 of 42 done" | Builds on reading progress and the to-do block. |
 | **Quizzes and exercises** | Short checks at the end of a module | Turns collections into lightweight courses. |
 | **Study planner** | Readers choose a pace ("2 pages a day") and get reminders | The one planner worth building: it brings readers back. |
+
+### 10.3 AI features (proposed 2026-12-11)
+AI is used only where it helps creators publish or helps readers learn, the same rule as the rest of §10.
+
+**How creators reach AI (decided 2026-12-11)**
+- **AI chat in the Studio sidebar.** A full chat screen like ChatGPT or Claude, with a chat history list. Type **@** to point it at a collection, module or page. Use it to plan new collections, review existing ones, write drafts and make quizzes. Results show as suggestion cards (e.g. "Create as drafts"), never as direct changes.
+- **✦ button in the bottom-right corner of every page.** A small AI icon fixed in the bottom-right corner of the workspace opens a side panel that knows the open page. A scope switch covers **This page / Module / Collection**. Quick actions: Review, Improve writing, Add example, Suggest next page, Draft quiz, Suggest title/summary/tags. Review results point to the exact block, with Apply or Dismiss.
+- **✦ on each block** (on hover) for small edits: Improve, Shorten, Explain simpler, Add example.
+
+**For creators (Studio)**
+| Feature | What it is | Where it lives |
+|---|---|---|
+| **Outline from a topic** | Creator types a topic and gets suggested modules and page titles as **draft** pages | New collection (§5.4), Ideas inbox |
+| **Import → structure** | Pasted notes or a long document get split into modules and pages built from Curio blocks | Import (§5.10) |
+| **Writing help** | Improve, Shorten, Add an example, Explain simpler on a selected block | Editor block ⋯ menu and "/" menu (§5.3) |
+| **Auto tags and summary** | Suggests industry, up to 5 topic tags, description and SEO text, which the creator confirms | New collection form, Settings |
+| **Gap finder** | Uses "Needs clarity" reactions and comments to suggest pages to rewrite | Engagement (§5.5), Analytics (§5.7) |
+| **Idea → draft** | Turns a one-line idea into a first draft page | Ideas inbox (§10.1) |
+
+**For readers (visitor side)**
+| Feature | What it is |
+|---|---|
+| **Ask this collection** | Chat that answers only from the collection's content and links the pages it used |
+| **Auto quizzes** | End-of-module checks generated from the pages and approved by the creator before going live (powers §10.2 Quizzes) |
+| **Page recap / Explain simpler** | A short summary of a page, or a simpler version of a selected paragraph |
+| **Smart study plan** | Suggests what to read next from the reader's progress (feeds the §10.2 Study planner) |
+
+**Visitor side in the prototype (2026-12-11):** a ✦ button in the bottom-right corner of the collection page (17), discussion (33), reading page (18) and comments (26) opens **Ask Java Mastery** with three tabs:
+- **Ask:** example questions, answers that link to their source pages, and a "this collection doesn't cover that" reply.
+- **Recap this page:** a short recap, with an **Explain simpler** button.
+- **Quiz me:** 3 questions approved by the creator, with feedback and a score that counts towards reading progress.
+
+**Proposed rules (to confirm)**
+1. **The creator stays the author.** AI writes only drafts and suggestions, and nothing is published without the creator's approval.
+2. **Grounded answers.** Reader answers come only from the collection and cite its pages. If the answer isn't in the collection, the assistant says so.
+3. **Opt-in per collection.** A setting turns AI Q&A, recaps and quizzes on or off for each collection (default to be decided).
+4. **Labelled.** AI-suggested text is marked until the creator accepts or edits it. Reader answers say "AI answer from this collection".
+5. **Usage limits.** AI costs money per use, so free use is limited and more comes with a paid plan (ties to §8.5).
+
+**In the Studio prototype:** **AI chat** is in every Studio sidebar and top nav and opens `Curio Studio/ai-chat.html`. The editor (`workspace.html`) has the ✦ button in the bottom-right corner. **Earlier standalone mock:** `Curio Studio/ai-features.html`. Click **AI chat** in the sidebar for the chat, or **Operators** for the page with the ✦ button (try *Review this page*). Reader-side mocks (Ask this collection, quiz, AI settings) still need to be redrawn in this layout.
+
+**Suggested order:** auto tags/summary and writing help → outline from a topic and import → structure (faster flow 6.1) → Ask this collection and auto quizzes.
+
+**Open questions:** Is AI Q&A on or off by default for new collections? Can readers on the free plan use Ask this collection? Which AI provider (part of the stack decision, §8.7)?
